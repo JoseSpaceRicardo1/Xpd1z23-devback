@@ -21,6 +21,41 @@ namespace Xpd1z23_devback.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Xpd1z23_devback.Models.Consumo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Data")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Km")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Valor")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("VeiculoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VeiculoId");
+
+                    b.ToTable("Consumos");
+                });
+
             modelBuilder.Entity("Xpd1z23_devback.Models.Veiculo", b =>
                 {
                     b.Property<int>("Id")
@@ -46,6 +81,22 @@ namespace Xpd1z23_devback.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Veiculos");
+                });
+
+            modelBuilder.Entity("Xpd1z23_devback.Models.Consumo", b =>
+                {
+                    b.HasOne("Xpd1z23_devback.Models.Veiculo", "Veiculo")
+                        .WithMany("Consumos")
+                        .HasForeignKey("VeiculoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Veiculo");
+                });
+
+            modelBuilder.Entity("Xpd1z23_devback.Models.Veiculo", b =>
+                {
+                    b.Navigation("Consumos");
                 });
 #pragma warning restore 612, 618
         }

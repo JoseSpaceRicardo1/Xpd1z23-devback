@@ -21,6 +21,8 @@ namespace Xpd1z23_devback.Models
 
         [Required(ErrorMessage = "Obrigatório informar o Ano do Modelo!")]
         [Display(Name = "Ano Do Modelo")]
+        
         public int AnoModelo { get; set; }
+        public ICollection<Consumo> Consumos { get; set; }
     }
 }

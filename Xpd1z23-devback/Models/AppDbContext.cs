@@ -8,5 +8,6 @@ namespace Xpd1z23_devback.Models
         }
         public DbSet<Veiculo> Veiculos { get; set; }
 
+        public DbSet<Consumo> Consumos { get; set; }
     }
 }

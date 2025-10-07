@@ -1,0 +1,12 @@
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace Xpd1z23_devback.Models
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) {
+        }
+        public DbSet<Veiculo> Veiculos { get; set; }
+
+    }
+}

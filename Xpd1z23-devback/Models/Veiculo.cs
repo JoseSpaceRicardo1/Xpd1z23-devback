@@ -16,9 +16,11 @@ namespace Xpd1z23_devback.Models
         public string Placa { get; set; }
 
         [Required(ErrorMessage = "Obrigatório informar o ano de Fabricação!")]
+        [Display(Name ="Ano De Fabricação")]
         public int AnoFabricacao { get; set; }
 
         [Required(ErrorMessage = "Obrigatório informar o Ano do Modelo!")]
+        [Display(Name = "Ano Do Modelo")]
         public int AnoModelo { get; set; }
     }
 }
